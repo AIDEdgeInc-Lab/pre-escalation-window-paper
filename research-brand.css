@@ -69,7 +69,7 @@ html[data-brand='aidedge'] .page-cta .btn-primary {
   box-sizing: border-box;
   min-height: 36px;
   height: auto;
-  border: 1px solid #897C60;
+  border: 1px solid rgba(137, 124, 96, .62);
   border-radius: 11px;
   color: #202329;
   background: transparent;
@@ -99,7 +99,7 @@ html[data-brand='aidedge'] :is(.page-cta .btn-primary,.site-header .nav-cta) {
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
-  border: 1px solid #897C60 !important;
+  border: 1px solid rgba(137, 124, 96, .62) !important;
   border-radius: 11px !important;
   background: transparent !important;
   box-shadow: none !important;
