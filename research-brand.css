@@ -1,0 +1,102 @@
+/* Shared by the four current papers and the instrument footer only. */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('fonts/cormorant-garamond/Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('fonts/inter/Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+html[data-brand='aidedge']:has(.site-header) {
+  --ui-accent: #66532F;
+  --ui-hairline: rgb(102 83 47 / 18%);
+  --ui-label-tracking: .14em;
+  background-color: var(--ui-bg);
+  color: var(--ui-text-2);
+}
+html[data-brand='aidedge'] .site-header .brand-text,
+html[data-brand='aidedge'] #primaryNav > ul > li > a,
+html[data-brand='aidedge'] footer.site-footer .footer-heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 15px;
+  letter-spacing: .125em;
+  color: #202329;
+}
+html[data-brand='aidedge'] .site-header .brand-text {
+  font-size: 20px;
+  letter-spacing: .07em;
+  white-space: nowrap;
+}
+html[data-brand='aidedge'] #primaryNav a[aria-current=page],
+html[data-brand='aidedge'] #primaryNav a:hover { color: #66532F; }
+html[data-brand='aidedge'] :is(.eyebrow,.method-eyebrow,.paper-eyebrow,.paper-toc p) {
+  font-family: Inter, sans-serif;
+  font-weight: 400;
+  color: #66532F;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+html[data-brand='aidedge'] footer.site-footer {
+  --ui-text-1: #202329;
+  --ui-text-2: #50545A;
+  --ui-text-3: #50545A;
+  --ui-text-4: #565A60;
+  --ui-accent: #66532F;
+  --ui-hairline: rgb(102 83 47 / 18%);
+  color: #50545A;
+  background: #EFEBE4;
+  border-top: 1px solid var(--ui-hairline);
+  font-family: 'Geist Sans', sans-serif;
+}
+footer.site-footer::before { display: none; }
+html[data-brand='aidedge'] footer.site-footer :is(a,.channel-link) { color: #50545A; }
+html[data-brand='aidedge'] footer.site-footer a:is(:hover,:focus-visible) { color: #66532F; }
+html[data-brand='aidedge'] .page-cta {
+  background: #E4E1DA;
+  color: #202329;
+  padding-bottom: 32px;
+}
+html[data-brand='aidedge'] .page-cta + footer.site-footer { margin-top: 0; }
+html[data-brand='aidedge'] .page-cta .page-cta-line { color: #50545A; }
+html[data-brand='aidedge'] .page-cta .btn-primary {
+  font: 400 14px/1.25 'Geist Sans',sans-serif;
+  box-sizing: border-box;
+  min-height: 36px;
+  height: auto;
+  border: 1px solid #897C60;
+  border-radius: 11px;
+  color: #202329;
+  background: transparent;
+}
+html[data-brand='aidedge'] .page-cta .btn-primary:is(:hover,:focus-visible) {
+  border-color: #66532F;
+  outline-color: #66532F;
+}
+html[data-brand='aidedge'] .page-cta .btn-primary::after { display: none; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-brand='aidedge'] .page-cta .btn-primary:is(:hover,:focus-visible)::after {
+    display: block;
+    filter: none;
+    background: conic-gradient(from var(--edge-angle),transparent 310deg,#BBA67E 342deg,#EBDFB0 352deg,transparent);
+    animation: edge-travel 3.2s linear infinite;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .site-header .nav-list ul { gap: 12px; }
+  html[data-brand='aidedge'] #primaryNav > ul > li > a { letter-spacing: .06em; }
+}
+@media (max-width: 1023px) {
+  html[data-brand='aidedge'] footer.site-footer .footer-heading { font-size: 13px; }
+}
+@media (max-width: 640px) {
+  .site-header .brand-group { flex-direction: column; align-items: flex-start; gap: 3px; }
+  html[data-brand='aidedge'] .site-header .brand-text { font-size: clamp(14px,4.3vw,18px); min-height: 24px; }
+  html[data-brand='aidedge'] .site-header .parent-cue { min-height: 20px; padding: 0; border: none; }
+  html[data-brand='aidedge'] .page-cta .btn-primary { min-height: 40px; }
+}
