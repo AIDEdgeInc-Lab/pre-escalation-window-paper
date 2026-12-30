@@ -20,7 +20,7 @@ html[data-brand='aidedge']:has(.site-header) {
 }
 html[data-brand='aidedge'] .site-header .brand-text,
 html[data-brand='aidedge'] #primaryNav > ul > li > a,
-html[data-brand='aidedge'] footer.site-footer .footer-heading {
+html[data-brand='aidedge'] footer.site-footer .lab-mark {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 500;
   text-transform: uppercase;
@@ -82,13 +82,9 @@ html[data-brand='aidedge'] .page-cta .btn-primary:is(:hover,:focus-visible) {
   .site-header .nav-list ul { gap: 12px; }
   html[data-brand='aidedge'] #primaryNav > ul > li > a { letter-spacing: .06em; }
 }
-@media (max-width: 1023px) {
-  html[data-brand='aidedge'] footer.site-footer .footer-heading { font-size: 13px; }
-}
 @media (max-width: 640px) {
   .site-header .brand-group { flex-direction: column; align-items: flex-start; gap: 3px; }
   html[data-brand='aidedge'] .site-header .brand-text { font-size: clamp(14px,4.3vw,18px); min-height: 24px; }
-  html[data-brand='aidedge'] .site-header .parent-cue { min-height: 20px; padding: 0; border: none; }
   html[data-brand='aidedge'] .page-cta .btn-primary { min-height: 40px; }
 }
 
@@ -132,4 +128,56 @@ html[data-brand='aidedge'] :is(.page-cta .btn-primary,.site-header .nav-cta)::af
 }
 @media (forced-colors: active) {
   html[data-brand='aidedge'] :is(.page-cta .btn-primary,.site-header .nav-cta) { border-color: ButtonText !important; }
+}
+
+/* Research Lab identity and shared paper/instrument footer */
+.site-header .brand-group { flex-direction: column; align-items: flex-start; gap: 0; }
+html[data-brand='aidedge'] .site-header .brand-text { min-height: 24px; letter-spacing: .14em; }
+.site-header .lab-name, .site-footer .lab-name {
+  display: block; font: 400 10px/1.5 Inter,sans-serif; color: #66532F;
+  letter-spacing: .29em; text-decoration: none; text-transform: uppercase;
+}
+.site-header .lab-name { line-height: 24px; }
+.lab-version { font: 400 13px/1.7 'Geist Mono',monospace; color: #50545A; }
+html[data-brand='aidedge'] footer.site-footer {
+  padding: 54px 0 36px;
+  background: radial-gradient(ellipse 55% 42% at 50% 115%, #C1A36A52, transparent),
+              linear-gradient(#EFEBE4, #EBE7DF 65%, #E3DCCD);
+  font: 400 12px/1.5 Inter,sans-serif;
+}
+.site-footer .lab-row, .site-footer .lab-links, .site-footer .lab-icons {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+html[data-brand='aidedge'] footer.site-footer .lab-mark {
+  font-size: 26px; line-height: 1.15; letter-spacing: .2em; color: #202329;
+}
+.site-footer .lab-mark .lab-name { margin-top: 10px; }
+.site-footer .lab-links { gap: clamp(24px,4vw,64px); }
+html[data-brand="aidedge"] footer.site-footer .lab-links a {
+  font: 400 12px/1.5 Inter,sans-serif; letter-spacing: .17em; text-transform: uppercase;
+  padding-block: 9px; white-space: nowrap;
+}
+.site-footer .lab-rule {
+  height: 1px; margin: 34px 0 24px;
+  background: linear-gradient(90deg,transparent,#A58C59E6,transparent);
+}
+.site-footer small { font-size: 11px; letter-spacing: .06em; }
+.site-footer .lab-legal { gap: 0; }
+html[data-brand="aidedge"] footer.site-footer .lab-legal a { font-size: 11px; }
+.site-footer .lab-legal a + a::before { content: '·'; margin-inline: 20px; color: #796644; }
+.site-footer .lab-icons { gap: 10px; }
+.site-footer .lab-icons a { display: grid; place-items: center; width: 32px; height: 32px; }
+.site-footer .lab-icons svg { width: 16px; height: 16px; }
+.site-footer a:focus-visible,.site-header .brand-group a:focus-visible { outline: 2px solid #66532F; outline-offset: 3px; }
+@media (max-width: 960px) {
+  html[data-brand='aidedge'] footer.site-footer { padding: 31px 0 24px; text-align: center; }
+  .site-footer .lab-row { flex-direction: column; gap: 8px; }
+  html[data-brand='aidedge'] footer.site-footer .lab-mark { font-size: 21px; }
+  .site-footer .lab-mark .lab-name { margin-top: 6px; font-size: 9px; }
+  .site-footer .lab-links { gap: clamp(9px,4vw,24px); justify-content: center; flex-wrap: wrap; }
+  html[data-brand="aidedge"] footer.site-footer .lab-links a { font-size: clamp(9px,2.55vw,11px) !important; letter-spacing: .09em; }
+  .site-footer .lab-rule { margin: 9px 0; }
+  .site-footer .lab-legal { gap: 0; }
+  .site-footer .lab-legal a + a::before { margin-inline: 12px; }
+  .site-footer small { order: 1; font-size: 10px; letter-spacing: .025em; }
 }
