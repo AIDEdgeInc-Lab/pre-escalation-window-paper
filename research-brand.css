@@ -215,3 +215,14 @@ html[data-brand='aidedge']:has(.site-header) main ~ footer.site-footer { margin-
   html[data-brand='aidedge'] footer.site-footer { padding: 32px 0 24px; }
   .site-footer .lab-rule { margin: 20px 0 14px; }
 }
+/* The home page has no <main> element: its reading column closes the page. */
+html[data-brand='aidedge'] body > .wrap:has(+ footer.site-footer) { padding-bottom: 56px; }
+html[data-brand='aidedge']:has(.site-header) body > .wrap + footer.site-footer { margin-top: 0; }
+html[data-brand='aidedge']:has(.site-header) .page-cta { padding-top: 24px; }
+
+/* Timeline drawing on the summary page: dark ink, because the page is now light. */
+html[data-brand='aidedge'] figure.tl svg { background: none; border: 0; }
+html[data-brand='aidedge'] figure.tl svg g[fill='#F5F7FA'] { fill: #202329; }
+html[data-brand='aidedge'] figure.tl svg g[fill='#AAB8C2'] { fill: #50545A; }
+/* Section links on phones scroll sideways instead of overlapping. */
+html[data-brand='aidedge'] nav.main a { flex: none; }
