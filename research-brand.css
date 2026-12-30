@@ -226,3 +226,19 @@ html[data-brand='aidedge'] figure.tl svg g[fill='#F5F7FA'] { fill: #202329; }
 html[data-brand='aidedge'] figure.tl svg g[fill='#AAB8C2'] { fill: #50545A; }
 /* Section links on phones scroll sideways instead of overlapping. */
 html[data-brand='aidedge'] nav.main a { flex: none; }
+
+/* Running text: one column width with one right edge, justified, with hyphenation so word gaps stay even.
+   Narrow phones keep a left edge, because short justified lines open wide gaps. */
+html[data-brand='aidedge']:has(.site-header) .wrap :is(p,ul,ol,dl,.callout,.doc-banner,.updates,.cta,.lede,.plain,blockquote) { max-width: 740px; }
+html[data-brand='aidedge']:has(.site-header) .method-shell :is(p,.method-banner,.method-toc,.callout) { max-width: 740px; }
+@media (min-width: 641px) {
+  html[data-brand='aidedge']:has(.site-header) :is(.wrap,.paper-col,.paper-body,.method-shell) :is(p,li,dd,figcaption,.callout,.doc-banner,.method-banner):not(nav *, table *, .page-cta *, .paper-toc *, .method-toc *, .eyebrow, .paper-eyebrow, .method-eyebrow, .paper-meta, .meta),
+  html[data-brand='aidedge'] :is(.act-copy,.act-copy-small,.dp-outcome,.act4-note,.opview-note) {
+    text-align: justify;
+    text-align-last: start;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+  }
+  html[data-brand='aidedge']:has(.site-header) :is(p,li,figcaption,dd,.callout,.doc-banner) :is(code,kbd) { -webkit-hyphens: none; hyphens: none; }
+}

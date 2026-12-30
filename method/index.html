@@ -43,7 +43,7 @@
     <p class="method-eyebrow">The Pre-Escalation Window</p>
     <h1>Method, Hypotheses &amp; Limitations</h1>
     <p class="method-banner">Simulated networks. Ground truth known by construction. No operator data. The simulation engine is not published; this page and the instrument it links from contain only published, derived results.</p>
-<p class="doc-banner" role="note"><strong>Corrected-engine results (2026-10).</strong> All figures and tables in the body of this page are from the <strong>previous model version</strong>. With the corrected engine (P.838-3 rain model, data-quality gate, evidence-based VERIFY; 30 seeds &times; 11 simulated scenarios, engine commit <code>58ce16a</code>) the window depends on its definition. <em>As originally defined</em> (clock starts at the layer&rsquo;s first WAIT, ESCALATE or ACT): pooled median 13 min, positive scenario medians in 10 of 11. <em>Like-for-like</em> (layer&rsquo;s first ESCALATE/ACT versus conventional escalation): pooled median 11 min over the 215 of 330 runs that have a resolved window (one of them a false escalation); scenario medians are positive in 6 of 11, negative in two hidden-fault scenarios (<code>mw_hidden_in_storm</code> &minus;1 min, <code>leo_hidden_in_rain</code> &minus;109 min), and not applicable in the three self-clearing scenarios (<code>leo_ground_rain</code>, <code>leo_low_elevation</code>, <code>mw_rain_cell</code>), where the layer did not escalate in most runs; the layer&rsquo;s escalations there are false escalations (2 of 90 runs), not leads. Pooled medians over different resolved populations are not comparable and are not a universal performance claim. Simulation only: no field or operator validation. Data, provenance and definitions: <a href="https://github.com/AIDEdgeInc-Lab/pre-escalation-window-paper/blob/main/CORRECTIONS.md">CORRECTIONS.md</a>, <code>data/corrected/</code>.</p>
+<p class="doc-banner" role="note"><strong>Corrected-engine results (2026-10).</strong> All figures and tables in the body of this page are from the <strong>previous model version</strong>. With the corrected engine (P.838-3 rain model, data-quality gate, evidence-based VERIFY; 30 seeds &times; 11 simulated scenarios, engine commit <code>58ce16a</code>) the window depends on its definition. <em>As originally defined</em> (clock starts at the layer&rsquo;s first WAIT, ESCALATE or ACT): pooled median 13 min, positive scenario medians in 10 of 11. <em>Like-for-like</em> (layer&rsquo;s first ESCALATE/ACT versus conventional escalation): pooled median 11 min over the 215 of 330 runs that have a resolved window (one of them a false escalation); scenario medians are positive in 6 of 11, negative in two hidden-fault scenarios (<code>mw_<wbr>hidden_<wbr>in_<wbr>storm</code> &minus;1 min, <code>leo_<wbr>hidden_<wbr>in_<wbr>rain</code> &minus;109 min), and not applicable in the three self-clearing scenarios (<code>leo_<wbr>ground_<wbr>rain</code>, <code>leo_<wbr>low_<wbr>elevation</code>, <code>mw_<wbr>rain_<wbr>cell</code>), where the layer did not escalate in most runs; the layer&rsquo;s escalations there are false escalations (2 of 90 runs), not leads. Pooled medians over different resolved populations are not comparable and are not a universal performance claim. Simulation only: no field or operator validation. Data, provenance and definitions: <a href="https://github.com/AIDEdgeInc-Lab/pre-escalation-window-paper/blob/main/CORRECTIONS.md">CORRECTIONS.md</a>, <code>data/<wbr>corrected/</code>.</p>
   </header>
   <div class="method-toc">
     <a href="#method">Method</a>
@@ -79,7 +79,7 @@ seven named stages:</p>
 <li><strong>VERIFY</strong> — did the recommendation hold up against what actually
   happened? <em>(Correction, 2026-10: in the version that produced the published results this stage did not reliably resolve &mdash; the recorded flag was set from the recommendation&rsquo;s own prediction rather than from later evidence. The corrected engine judges it on post-deadline evidence; see <a href="https://github.com/AIDEdgeInc-Lab/pre-escalation-window-paper/blob/main/CORRECTIONS.md">CORRECTIONS.md</a>.)</em></li>
 </ul>
-<p>The decision layer is read-only by construction: <code>RECOMMEND_ACTION</code> is a
+<p>The decision layer is read-only by construction: <code>RECOMMEND_<wbr>ACTION</code> is a
 recommendation carried to a human with its own audit trail, never an
 actuation. There is no code path that writes to a network.</p>
 <h2>Control limits</h2>
@@ -129,7 +129,7 @@ kinds of condition evaluated against the extracted features:</p>
 <p>When two hypotheses reach the same top confidence tier, the result is
 reported as <code>AMBIGUOUS</code> rather than resolved by an arbitrary tie-break.
 Ambiguity is treated as a measured outcome, not a failure mode — the count of
-ambiguous decisions (<code>n_ambiguous_decisions</code>) is one of the reported metrics.</p>
+ambiguous decisions (<code>n_<wbr>ambiguous_<wbr>decisions</code>) is one of the reported metrics.</p>
 <p>The specific conditions, their predicates and their thresholds are part of
 the unpublished simulation engine.</p>
 <h2>Both arms see identical telemetry</h2>
@@ -157,8 +157,8 @@ marketing claim.</p>
 <p><strong>Claim.</strong> For degradation with a finite ramp, there is a non-zero interval
 between the first sample that leaves the element's own statistical control
 limits and the moment conventional threshold monitoring escalates.</p>
-<p><strong>Measurement.</strong> <code>pre_escalation_window_min = t_conventional_escalation −
-t_decision_layer_actionable</code>, per run, reported as median and IQR over seeds.</p>
+<p><strong>Measurement.</strong> <code>pre_<wbr>escalation_<wbr>window_<wbr>min = t_<wbr>conventional_<wbr>escalation −
+t_<wbr>decision_<wbr>layer_<wbr>actionable</code>, per run, reported as median and IQR over seeds.</p>
 <p><strong>Mechanism (not assumed — arithmetic).</strong> A rolling mean of window <em>W</em> lags a
 linear ramp by ≈ <em>W</em>/2 samples. An M-of-N persistence rule adds ≈ <em>M</em> more.
 A process delay adds its own. These are properties of the comparator, modelled
@@ -208,7 +208,7 @@ publishing against, and even after removing the warm-up period's
 contribution, the LEO domain's window under an idealised monitor stays
 negative. The raw lead-time claim, as originally stated, is not supported.
 See H1 (REVISED) below for the claim the evidence does support, and H3 for
-the result that survives untouched. See <code>docs/LIMITATIONS.md</code> for the
+the result that survives untouched. See <code>docs/<wbr>LIMITATIONS.md</code> for the
 comparator-sensitivity and cold-start items.</p>
 <hr />
 <h2>H1 (REVISED) — Detection latency and diagnostic precision trade off against each other for threshold monitoring, and the decision layer is not on that trade-off curve</h2>
@@ -216,10 +216,10 @@ comparator-sensitivity and cold-start items.</p>
 reduced arbitrarily by reducing smoothing, persistence and process delay, but
 its false-positive rate and unnecessary-dispatch rate rise as it does. The
 decision layer's error rates are invariant to that tuning.</p>
-<p><strong>Measurement.</strong> The comparator sweep (<code>data/sensitivity_comparator.csv</code>):
+<p><strong>Measurement.</strong> The comparator sweep (<code>data/<wbr>sensitivity_<wbr>comparator.csv</code>):
 pre-escalation window, escalation FPR, escalation F1 and unnecessary-dispatch
 rate for both arms across the comparator grid
-(<code>figures/fig10_latency_precision_tradeoff.png</code>).</p>
+(<code>figures/<wbr>fig10_<wbr>latency_<wbr>precision_<wbr>tradeoff.png</code>).</p>
 <p><strong>Falsified if.</strong> A comparator configuration exists that matches the
 decision layer's false-positive and unnecessary-dispatch rates while
 escalating at least as early — i.e. a point on the conventional curve at or
@@ -249,22 +249,22 @@ trade-off curve and on the layer not being subject to it.</p>
 correlates with an independent environmental feed; a chain fault is directional
 and does not. The two are separable while both are present.</p>
 <p><strong>Measurement.</strong> Verdict correctness against ground truth on the
-<code>*_hidden_in_*</code> scenarios, in which a directional fault begins <em>inside</em> an
+<code>*_<wbr>hidden_<wbr>in_<wbr>*</code> scenarios, in which a directional fault begins <em>inside</em> an
 active fade.</p>
 <p><strong>Falsified if.</strong> The layer cannot distinguish the composite case above chance,
 or only distinguishes it after the environmental event has cleared (which would
 make it a trivial "wait and see" rule, not a diagnostic one).</p>
-<p><strong>Status.</strong> Not falsified for microwave (<code>mw_hidden_in_storm</code>, layer escalation
-F1 median 0.95). LEO composite case <code>leo_hidden_in_rain</code> reaches F1 0.89
+<p><strong>Status.</strong> Not falsified for microwave (<code>mw_<wbr>hidden_<wbr>in_<wbr>storm</code>, layer escalation
+F1 median 0.95). LEO composite case <code>leo_<wbr>hidden_<wbr>in_<wbr>rain</code> reaches F1 0.89
 against a conventional 0.39.</p>
 <hr />
 <h2>H3 — The correct decision is sometimes to do nothing, and that is measurable</h2>
 <p><strong>Claim.</strong> For self-clearing causes, escalation is a <em>false positive</em> with a
 real cost. An early-warning layer that cannot say WAIT is not an improvement.</p>
-<p><strong>Measurement.</strong> <code>unnecessary_dispatch</code> — did the arm escalate on a scenario
+<p><strong>Measurement.</strong> <code>unnecessary_<wbr>dispatch</code> — did the arm escalate on a scenario
 whose ground-truth fault class is self-clearing?</p>
-<p><strong>Falsified if.</strong> The decision layer escalates on <code>mw_rain_cell</code>,
-<code>leo_ground_rain</code> or <code>leo_low_elevation</code> at a rate comparable to the
+<p><strong>Falsified if.</strong> The decision layer escalates on <code>mw_<wbr>rain_<wbr>cell</code>,
+<code>leo_<wbr>ground_<wbr>rain</code> or <code>leo_<wbr>low_<wbr>elevation</code> at a rate comparable to the
 conventional arm.</p>
 <p><strong>Status.</strong> Not falsified, with a measured residual. Across the 90
 self-clearing runs (three scenarios x 30 seeds) the conventional arm
@@ -310,7 +310,7 @@ shared abstraction has to be broken to make one domain work.</p>
 <p><strong>Falsified if.</strong> Removing geometry correction, context conditioning or the
 second correlation group does not degrade LEO diagnostic performance.</p>
 <p><strong>Status.</strong> Points 1, 2 and 4 are supported: removing context conditioning
-drops <code>leo_rf_subsystem</code> escalation F1 from 0.94 to ≈0.05.</p>
+drops <code>leo_<wbr>rf_<wbr>subsystem</code> escalation F1 from 0.94 to ≈0.05.</p>
 <hr />
 <h2>H6 — Earlier knowledge has economic value, but not unboundedly, and sometimes negative value</h2>
 <p><strong>Claim.</strong> Lead time converts to avoided exposure only through an <em>actionable
@@ -456,29 +456,29 @@ reproducibility test enforces it.</p>
 <h2>Metrics</h2>
 <h3>Timeline windows (minutes)</h3>
 <ul>
-<li><code>false_calm_window</code> = conventional escalation − first detectable</li>
-<li><code>pre_escalation_window</code> = conventional escalation − decision-layer actionable</li>
-<li><code>exposure_window</code> = service impact − first detectable</li>
-<li><code>decision_margin</code> = service impact − decision-layer actionable</li>
-<li><code>conventional_margin</code> = service impact − conventional escalation</li>
-<li><code>time_to_correct_diagnosis</code> = first correct verdict − first detectable</li>
+<li><code>false_<wbr>calm_<wbr>window</code> = conventional escalation − first detectable</li>
+<li><code>pre_<wbr>escalation_<wbr>window</code> = conventional escalation − decision-layer actionable</li>
+<li><code>exposure_<wbr>window</code> = service impact − first detectable</li>
+<li><code>decision_<wbr>margin</code> = service impact − decision-layer actionable</li>
+<li><code>conventional_<wbr>margin</code> = service impact − conventional escalation</li>
+<li><code>time_<wbr>to_<wbr>correct_<wbr>diagnosis</code> = first correct verdict − first detectable</li>
 </ul>
 <h3>Detection and escalation quality</h3>
 <p>Per-sample confusion matrices with three separate ground truths:
 1. <code>detect_*</code> — predicted = sustained control-limit breach; truth = any fault active
-2. <code>layer_esc_*</code> — predicted = layer escalated; truth = a <strong>persistent</strong> fault active
-3. <code>conv_esc_*</code> — predicted = conventional escalated; same truth</p>
+2. <code>layer_<wbr>esc_<wbr>*</code> — predicted = layer escalated; truth = a <strong>persistent</strong> fault active
+3. <code>conv_<wbr>esc_<wbr>*</code> — predicted = conventional escalated; same truth</p>
 <p>Ground truth (2) and (3) deliberately treat escalating on a self-clearing cause
 as a <strong>false positive</strong>, because operationally it is one.</p>
 <h3>Decision quality</h3>
 <ul>
-<li><code>n_ambiguous_decisions</code> — competing hypotheses at the same confidence tier</li>
-<li><code>n_wait_decisions</code></li>
-<li><code>layer_unnecessary_dispatch</code> / <code>conv_unnecessary_dispatch</code></li>
+<li><code>n_<wbr>ambiguous_<wbr>decisions</code> — competing hypotheses at the same confidence tier</li>
+<li><code>n_<wbr>wait_<wbr>decisions</code></li>
+<li><code>layer_<wbr>unnecessary_<wbr>dispatch</code> / <code>conv_<wbr>unnecessary_<wbr>dispatch</code></li>
 </ul>
 <h3>Economics (ILLUSTRATIVE)</h3>
 <ul>
-<li><code>exposure_conventional</code>, <code>exposure_decision_layer</code>, <code>exposure_delta</code></li>
+<li><code>exposure_<wbr>conventional</code>, <code>exposure_<wbr>decision_<wbr>layer</code>, <code>exposure_<wbr>delta</code></li>
 <li>reported with the sensitivity bounds attached</li>
 </ul>
 <h2>Figure mapping</h2>
@@ -529,7 +529,7 @@ default). They are not the headline result of this study.</strong> A comparator
 sensitivity sweep (Phase 10/11) shows the window is not robust to how the
 conventional arm is tuned — see H1 (REVISED) in
 <a href="#research_hypotheses">RESEARCH_HYPOTHESES.md</a> and
-<code>figures/fig10_latency_precision_tradeoff.png</code> for the trade-off this table
+<code>figures/<wbr>fig10_<wbr>latency_<wbr>precision_<wbr>tradeoff.png</code> for the trade-off this table
 does not show. The durable results are H3 (escalation quality, unaffected by
 comparator tuning) and H1 (REVISED) (the trade-off itself), not the raw
 numbers below.</p>
@@ -646,7 +646,7 @@ on a small subsample and <strong>must be reported with n</strong>, not as a head
 ⁴ None of these window figures should be read without the comparator
 sensitivity caveat above: under a more aggressive (but still plausible)
 comparator, every one of these numbers moves, and under a degenerate one the
-pooled median window inverts to -146 min. See <code>data/sensitivity_comparator.csv</code>.</p>
+pooled median window inverts to -146 min. See <code>data/<wbr>sensitivity_<wbr>comparator.csv</code>.</p>
 <p><strong>Reproduce the figures from the published data:</strong> <code>python replot.py</code> in this
 repository. Reproducing the underlying runs themselves requires the private
 simulation engine, which is not published here.</p>
@@ -665,7 +665,7 @@ network operations will ask.</p>
 <li><strong>Ground truth is known by construction.</strong> Real degradation has no label.
    Every reported precision/recall figure is an upper bound on what is
    achievable with real, ambiguous, partially-labelled operational data.</li>
-<li><strong>Single-fault scenarios.</strong> Except for the two <code>hidden_in_*</code> composites,
+<li><strong>Single-fault scenarios.</strong> Except for the two <code>hidden_<wbr>in_<wbr>*</code> composites,
    each run contains one fault. Real incidents overlap far more.</li>
 </ol>
 <h2>Physics</h2>
@@ -731,7 +731,7 @@ network operations will ask.</p>
     layer with the full warm-up period, LEO's window under the degenerate
     comparator remains substantially negative: cold start explains part of
     the deficit, not all of it.</li>
-<li><strong><code>leo_pointing</code> conventional escalation occurred in only 6/30 seeds.</strong> Its
+<li><strong><code>leo_<wbr>pointing</code> conventional escalation occurred in only 6/30 seeds.</strong> Its
     window statistic is conditioned on a small subsample and must always be
     reported with n.</li>
 <li><strong>No learned model is included.</strong> The study deliberately establishes the
@@ -747,7 +747,7 @@ network operations will ask.</p>
     arm — not zero (see H3's Status). All three are diagnosed by re-running
     the seed with full feature and hypothesis capture:</p>
 <ul>
-<li><code>mw_rain_cell</code> seeds 12 and 21 fired the HARDWARE_DIRECTIONAL
+<li><code>mw_<wbr>rain_<wbr>cell</code> seeds 12 and 21 fired the HARDWARE_DIRECTIONAL
   hypothesis: per-direction asymmetry (3.72 dB and 3.75 dB respectively)
   crossed both the element's own control limit and the 3.0 dB nominal
   directional-imbalance floor for 5 consecutive
@@ -755,8 +755,8 @@ network operations will ask.</p>
   per-direction compensation noise occasionally produces a directional
   signature by chance; the asymmetry barely clears the floor in both
   cases (0.7-0.75 dB above it).<br>
-  <strong>Update (2026-10).</strong> After the rain-coefficient correction these two seeds no longer fire; <code>mw_rain_cell</code> seed 10 does, with a ~5 dB asymmetry during active rain. Tracing it shows differential ATPC saturation, not a chance crossing just above the floor; the explanation above describes two seeds, not the mechanism. See <a href="https://github.com/AIDEdgeInc-Lab/pre-escalation-window-paper/blob/main/CORRECTIONS.md">CORRECTIONS.md</a>.</li>
-<li><code>leo_low_elevation</code> seed 1 fired the GATEWAY_SIDE hypothesis at HIGH
+  <strong>Update (2026-10).</strong> After the rain-coefficient correction these two seeds no longer fire; <code>mw_<wbr>rain_<wbr>cell</code> seed 10 does, with a ~5 dB asymmetry during active rain. Tracing it shows differential ATPC saturation, not a chance crossing just above the floor; the explanation above describes two seeds, not the mechanism. See <a href="https://github.com/AIDEdgeInc-Lab/pre-escalation-window-paper/blob/main/CORRECTIONS.md">CORRECTIONS.md</a>.</li>
+<li><code>leo_<wbr>low_<wbr>elevation</code> seed 1 fired the GATEWAY_SIDE hypothesis at HIGH
   confidence: co-located terminals sharing a gateway happened to
   co-degrade from orbital geometry alone (all terminals on a gateway see
   similar elevation over a pass), which the gateway-correlation
@@ -792,8 +792,8 @@ seeds is exactly the overfitting this rewrite exists to avoid.</p>
 
   <section class="method-section" id="provenance">
 <h1>Provenance of the copied documents</h1>
-<p><code>docs/RESEARCH_HYPOTHESES.md</code>, <code>docs/EXPERIMENT_MATRIX.md</code> and
-<code>docs/LIMITATIONS.md</code> are adapted from AID Edge Inc.'s internal research
+<p><code>docs/<wbr>RESEARCH_<wbr>HYPOTHESES.md</code>, <code>docs/<wbr>EXPERIMENT_<wbr>MATRIX.md</code> and
+<code>docs/<wbr>LIMITATIONS.md</code> are adapted from AID Edge Inc.'s internal research
 documentation. The internal repository is private and its simulation engine is not
 published. See the "What is published here / what is not" section of
 <a href="https://github.com/AIDEdgeInc-Lab/pre-escalation-window-paper/blob/main/README.md">README.md</a> and <a href="#method">METHOD.md</a> for what that boundary
@@ -804,29 +804,29 @@ covers.</p>
    replaced with a description of the thing it named, or with a
    published-repository-relative reference where an equivalent published file
    exists (for example, a private results path becomes the corresponding
-   <code>data/...csv</code> path published here);
+   <code>data/<wbr>...csv</code> path published here);
 2. <strong>One cross-reference to an internal planning document removed outright</strong>,
    since that document is not published and there is no published equivalent
    to point to;
-3. <strong>Framing additions in <code>docs/EXPERIMENT_MATRIX.md</code>'s reference-results
+3. <strong>Framing additions in <code>docs/<wbr>EXPERIMENT_<wbr>MATRIX.md</code>'s reference-results
    table</strong> (a caveat paragraph and a fourth footnote) demoting it from a
    headline presentation to a comparator-scoped one, cross-referencing H1
-   (REVISED) and <code>figures/fig10_latency_precision_tradeoff.png</code> — added, not
+   (REVISED) and <code>figures/<wbr>fig10_<wbr>latency_<wbr>precision_<wbr>tradeoff.png</code> — added, not
    substituted for existing text, because the original table's numbers are
    accurate only under one comparator configuration and the original document
    did not say so.</p>
 <p>No claim, caveat, number or argument already present in the internal documents
 was altered, added to, or removed on its own terms. Case 3 adds a signpost to
 evidence that exists elsewhere in this same repository (H1 (REVISED),
-<code>figures/fig10_latency_precision_tradeoff.png</code>,
-<code>data/sensitivity_comparator.csv</code>); it does not change or dispute the table's
+<code>figures/<wbr>fig10_<wbr>latency_<wbr>precision_<wbr>tradeoff.png</code>,
+<code>data/<wbr>sensitivity_<wbr>comparator.csv</code>); it does not change or dispute the table's
 own numbers.</p>
 <p>This page deliberately does <strong>not</strong> list the original (pre-redaction) wording:
 a before/after table would republish exactly the internal identifiers the
 redaction removed.</p>
 </section>
   <footer class="method-footer">
-    <p>Generated by <code>build_method_page.py</code> from <code>docs/*.md</code> — not retyped. Re-run to regenerate after any doc change.</p>
+    <p>Generated by <code>build_<wbr>method_<wbr>page.py</code> from <code>docs/*.md</code> — not retyped. Re-run to regenerate after any doc change.</p>
   </footer>
 </div>
 <section class="page-cta" aria-label="Contact">
