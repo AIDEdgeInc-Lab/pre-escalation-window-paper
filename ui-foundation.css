@@ -1,6 +1,6 @@
 /* AID Edge Research - UI foundation layer (docs/ui/BRIEF.md section 4).
    Loaded LAST on index, summary, method and article pages, after tokens.css / brand.css / page styles, and
-   keyed on <html data-brand="aidedge"> (AID Edge Research uses the AID Edge theme: gold #C2AA73).
+   keyed on <html data-brand="aidedge"> (Foundation v1.2 warm-paper editorial theme).
    tokens.css and brand.css are NOT edited (vendored/generated); this file overrides them through selectors.
    DATA COLORS ARE NOT TOUCHED: chart/figure/plot colors, --cyan-*, --amber-*, --color-noc-* and the
    evidence/status tags keep their current values. Requires ui-tokens.css. */
@@ -28,14 +28,44 @@ html[data-brand='aidedge'] .paper-toc p {
   text-transform: uppercase;
   line-height: 1.4;
 }
-html[data-brand='aidedge'] h1, html[data-brand='aidedge'] h2, html[data-brand='aidedge'] h3, html[data-brand='aidedge'] h4,
+html[data-brand='aidedge'] h1, html[data-brand='aidedge'] h2, html[data-brand='aidedge'] h3, html[data-brand='aidedge'] h4 { font-weight: var(--ui-weight-regular); }
 html[data-brand='aidedge'] strong, html[data-brand='aidedge'] b { font-weight: var(--ui-weight-semibold); }
 
 /* ---- 2. Colors and contrast ------------------------------------------------------------------- */
 html[data-brand='aidedge'] {
+  /* Research-specific theme, applied only by this editorial stylesheet. The separate
+     instrument and archived versions do not load it. Do NOT edit vendored tokens.css. */
+  color-scheme: light;
+  --ui-bg: #E4E1DA;
+  --ui-surface: #EFEBE4;
+  --ui-elevated: #F5F2EC;
+  --ui-text-1: #202329;
+  --ui-text-2: #50545A;
+  --ui-text-3: #50545A;
+  --ui-text-4: #565A60;
+  --ui-accent: #66532F;
+  --ui-hairline: #D0C9BD;
+  --ui-hairline-strong: color-mix(in srgb, #565A60 65%, #E4E1DA);
+  --ui-accent-line: #B9A98C;
+  --ui-accent-glow: transparent;
+  --ui-fs-h1: clamp(2.5rem, 3.4vw, 3rem);
+  --ui-fs-h2: clamp(1.75rem, 2.3vw, 2rem);
+  --ui-fs-h3: 1.375rem;
+  --ui-fs-body: 1.0625rem;
+  --ui-fs-small: 0.875rem;
+  --ui-fs-label: 0.75rem;
+  --ui-lh-body: 1.7;
+  --ui-measure-p: min(100%, 740px);
+  --ui-section-pad: 80px;
   /* surfaces and lines */
   --plane-0: var(--ui-bg);
   --plane-1: var(--ui-surface);
+  --plane-2: var(--ui-elevated);
+  --plane-3: var(--ui-elevated);
+  --plane-4: var(--ui-elevated);
+  --surface-1: var(--ui-surface);
+  --surface-2: var(--ui-elevated);
+  --border-recessed: var(--ui-hairline);
   --border-default: var(--ui-hairline);
   --border: var(--ui-hairline);
   --border-strong: var(--ui-hairline-strong);
@@ -471,3 +501,28 @@ footer.site-footer .footer-col .channel-link:hover, footer.site-footer .footer-c
 @media (max-width: 1023px) { footer.site-footer .footer-col .channel-link { min-width: 44px; min-height: 44px; padding: 0; } }
 /* Phone: the Get in touch column sits alone on the last row of the two-column grid, so let it span the row; the four 44px icons then stay in one line. */
 @media (max-width: 639px) { .footer-cols > .footer-col:last-child { grid-column: 1 / -1; } }
+
+/* Warm-paper contrast adjustments. The colors in figures, plot series, evidence/status
+   tokens and the interactive instrument are left unchanged. Text describing those
+   statuses uses readable neutral ink rather than pale colored glyphs on paper. */
+html[data-brand='aidedge'] .site-header .brand-text { font-size: 20px; font-weight: 400; }
+html[data-brand='aidedge'] .site-header .parent-cue { color: var(--ui-text-4); border-left-color: var(--ui-hairline); }
+html[data-brand='aidedge'] .site-header .parent-cue-text { color: var(--ui-text-4); background: none; animation: none; -webkit-text-fill-color: currentColor; }
+html[data-brand='aidedge'] .site-header .parent-cue-text::after { display: none; }
+html[data-brand='aidedge'] :is(.site-header .nav-cta, .page-cta .btn-primary) { border-color: var(--ui-accent); }
+html[data-brand='aidedge'] :is(.site-header .nav-cta, .page-cta .btn-primary)::after, footer.site-footer::before { display: none; animation: none; }
+html[data-brand='aidedge'] footer.site-footer { border-top-color: var(--ui-hairline); }
+html[data-brand='aidedge'] :is(.paper-nav, .method-nav) a { color: var(--ui-accent); }
+html[data-brand='aidedge'] :is(.new, .todo, .t-hy, .badges li.warn, .fig-tag-illustrative, .fig-num, .callout strong, .updates .tbd) { color: var(--ui-accent); }
+html[data-brand='aidedge'] .t-ev { color: var(--ui-text-1); } /* evidence tag retains its original blue outline */
+html[data-brand='aidedge'] .paper-body blockquote strong { color: var(--ui-text-1); }
+html[data-brand='aidedge'] .paper-header h1 { line-height: 1.16; }
+html[data-brand='aidedge'] :is(.paper-body h1, .method-section h1) { font-size: clamp(32px, 3.4vw, 40px); }
+html[data-brand='aidedge'] :is(.paper-body h2, .method-section h2) { font-size: var(--ui-fs-h2); line-height: 1.25; }
+html[data-brand='aidedge'] .paper-body tbody tr:hover { background: var(--ui-elevated); }
+html[data-brand='aidedge'] figure.fig a.fig-open:focus-visible img { outline-color: var(--ui-accent); }
+@media (max-width: 767px) {
+  html[data-brand='aidedge'] { --ui-fs-h1: clamp(32px, 6vw, 38px); --ui-fs-h2: 28px; --ui-fs-h3: 22px; --ui-fs-body: 16px; --ui-section-pad: 56px; --ui-gutter: 20px; }
+  html[data-brand='aidedge'] .site-header .brand-text { font-size: 17px; }
+  html[data-brand='aidedge'] :is(.paper-body h1, .method-section h1) { font-size: 28px; }
+}

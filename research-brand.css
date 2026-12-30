@@ -1,0 +1,228 @@
+/* Shared by the four current papers and the instrument footer only. */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('fonts/cormorant-garamond/Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('fonts/inter/Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+html[data-brand='aidedge']:has(.site-header) {
+  --ui-accent: #66532F;
+  --ui-hairline: rgb(102 83 47 / 18%);
+  --ui-label-tracking: .14em;
+  background-color: var(--ui-bg);
+  color: var(--ui-text-2);
+}
+html[data-brand='aidedge'] #primaryNav > ul > li > a,
+html[data-brand='aidedge'] footer.site-footer .lab-mark {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 15px;
+  letter-spacing: .125em;
+  color: #202329;
+}
+html[data-brand='aidedge'] #primaryNav a[aria-current=page],
+html[data-brand='aidedge'] #primaryNav a:hover { color: #66532F; }
+html[data-brand='aidedge'] :is(.eyebrow,.method-eyebrow,.paper-eyebrow,.paper-toc p) {
+  font-family: Inter, sans-serif;
+  font-weight: 400;
+  color: #66532F;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+html[data-brand='aidedge'] footer.site-footer {
+  --ui-text-1: #202329;
+  --ui-text-2: #50545A;
+  --ui-text-3: #50545A;
+  --ui-text-4: #565A60;
+  --ui-accent: #66532F;
+  --ui-hairline: rgb(102 83 47 / 18%);
+  color: #50545A;
+  background: #EFEBE4;
+  border-top: 1px solid var(--ui-hairline);
+  font-family: 'Geist Sans', sans-serif;
+}
+footer.site-footer::before { display: none; }
+html[data-brand='aidedge'] footer.site-footer :is(a,.channel-link) { color: #50545A; }
+html[data-brand='aidedge'] footer.site-footer a:is(:hover,:focus-visible) { color: #66532F; }
+html[data-brand='aidedge'] .page-cta {
+  background: #E4E1DA;
+  color: #202329;
+  padding-bottom: 32px;
+}
+html[data-brand='aidedge'] .page-cta + footer.site-footer { margin-top: 0; }
+html[data-brand='aidedge'] .page-cta .page-cta-line { color: #50545A; }
+html[data-brand='aidedge'] .page-cta .btn-primary {
+  font: 400 14px/1.25 'Geist Sans',sans-serif;
+  box-sizing: border-box;
+  min-height: 36px;
+  height: auto;
+  border: 1px solid rgba(137, 124, 96, .62);
+  border-radius: 11px;
+  color: #202329;
+  background: transparent;
+}
+html[data-brand='aidedge'] .page-cta .btn-primary:is(:hover,:focus-visible) {
+  border-color: #66532F;
+  outline-color: #66532F;
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .site-header .nav-list ul { gap: 12px; }
+  html[data-brand='aidedge'] #primaryNav > ul > li > a { letter-spacing: .06em; }
+}
+@media (max-width: 640px) {
+  html[data-brand='aidedge'] .page-cta .btn-primary { min-height: 40px; }
+}
+
+/* Signature Light. The SVG viewport follows the border box. Its 1px stroke
+   sits 0.5px inside the 11px corner. One dash offset travels 1000 path
+   units in 7s. Nested dashes feather the ends without filling the button. */
+html[data-brand='aidedge'] :is(.page-cta .btn-primary,.site-header .nav-cta) {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  border: 1px solid rgba(137, 124, 96, .62) !important;
+  border-radius: 11px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-brand='aidedge'] :is(.page-cta .btn-primary,.site-header .nav-cta)::after {
+  content: none !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-brand='aidedge'] :is(.page-cta .btn-primary,.site-header .nav-cta):not(:disabled, [aria-disabled="true"])::after {
+    content: "" !important;
+    display: block;
+    position: absolute;
+    inset: -1px;
+    width: auto;
+    height: auto;
+    pointer-events: none;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    transform: none;
+    filter: none;
+    box-shadow: none;
+    mask: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cdefs%3E%3Crect id='r' x='.5' y='.5' rx='10.5' style='width:calc(100%25 - 1px);height:calc(100%25 - 1px)' pathLength='1000'/%3E%3C/defs%3E%3Cg fill='none' stroke='%23FFF1C9' stroke-width='1'%3E%3Canimate attributeName='stroke-dashoffset' from='0' to='-1000' dur='7s' calcMode='linear' repeatCount='indefinite'/%3E%3Cuse href='%23r' stroke-opacity='.05' stroke-dasharray='0 0 128 872'/%3E%3Cuse href='%23r' stroke-opacity='.08' stroke-dasharray='0 7 114 879'/%3E%3Cuse href='%23r' stroke-opacity='.11' stroke-dasharray='0 14 100 886'/%3E%3Cuse href='%23r' stroke-opacity='.15' stroke-dasharray='0 21 86 893'/%3E%3Cuse href='%23r' stroke-opacity='.20' stroke-dasharray='0 28 72 900'/%3E%3Cuse href='%23r' stroke-opacity='.26' stroke-dasharray='0 35 58 907'/%3E%3Cuse href='%23r' stroke-opacity='.33' stroke-dasharray='0 42 44 914'/%3E%3Cuse href='%23r' stroke-opacity='.48' stroke-dasharray='0 49 30 921'/%3E%3Cuse href='%23r' stroke-opacity='.62' stroke-dasharray='0 56 16 928'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    opacity: .84;
+    transition: opacity 240ms ease;
+  }
+  html[data-brand='aidedge'] :is(.page-cta .btn-primary,.site-header .nav-cta):not(:disabled, [aria-disabled="true"]):is(:hover,:focus-visible)::after { opacity: 1; }
+}
+@media (forced-colors: active) {
+  html[data-brand='aidedge'] :is(.page-cta .btn-primary,.site-header .nav-cta) { border-color: ButtonText !important; }
+}
+
+/* Research Lab identity and shared paper/instrument footer */
+.site-header .brand-group { gap: 18px; align-items: center; }
+.site-header .lab-company img {
+  display: block; width: 72px; height: auto; mix-blend-mode: multiply;
+}
+.site-header .lab-name {
+  display: flex; align-items: center; gap: 18px; min-height: 44px;
+  font: 400 12px/1.2 Inter, sans-serif; color: #343437; letter-spacing: 2px;
+  text-transform: uppercase; white-space: nowrap; text-decoration: none;
+}
+.site-header .lab-name::before {
+  content: ""; width: 1px; height: 34px; background: rgb(102 83 47 / 30%);
+}
+@media (max-width: 640px) {
+  .site-header .brand-group, .site-header .lab-name { gap: 12px; }
+  .site-header .lab-company img { width: 58px; }
+  .site-header .lab-name { font-size: 10px; letter-spacing: 1.5px; }
+  .site-header .lab-name::before { height: 26px; }
+}
+.site-footer .lab-name {
+  display: block; font: 400 10px/1.5 Inter,sans-serif; color: #66532F;
+  letter-spacing: .29em; text-decoration: none; text-transform: uppercase;
+}
+.lab-version { font: 400 13px/1.7 'Geist Mono',monospace; color: #50545A; }
+html[data-brand='aidedge'] footer.site-footer {
+  padding: 54px 0 36px;
+  background: radial-gradient(ellipse 55% 42% at 50% 115%, #C1A36A52, transparent),
+              linear-gradient(#EFEBE4, #EBE7DF 65%, #E3DCCD);
+  font: 400 12px/1.5 Inter,sans-serif;
+}
+.site-footer .lab-row, .site-footer .lab-links, .site-footer .lab-icons {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+html[data-brand='aidedge'] footer.site-footer .lab-mark {
+  font-size: 26px; line-height: 1.15; letter-spacing: .2em; color: #202329;
+}
+.site-footer .lab-mark .lab-name { margin-top: 10px; }
+.site-footer .lab-links { gap: clamp(24px,4vw,64px); }
+html[data-brand="aidedge"] footer.site-footer .lab-links a {
+  font: 400 12px/1.5 Inter,sans-serif; letter-spacing: .17em; text-transform: uppercase;
+  padding-block: 9px; white-space: nowrap;
+}
+.site-footer .lab-rule {
+  height: 1px; margin: 34px 0 24px;
+  background: linear-gradient(90deg,transparent,#A58C59E6,transparent);
+}
+.site-footer small { font-size: 11px; letter-spacing: .06em; }
+.site-footer .lab-legal { gap: 0; }
+html[data-brand="aidedge"] footer.site-footer .lab-legal a { font-size: 11px; }
+.site-footer .lab-legal a + a::before { content: '·'; margin-inline: 20px; color: #796644; }
+.site-footer .lab-icons { gap: 10px; }
+.site-footer .lab-icons a { display: grid; place-items: center; width: 32px; height: 32px; }
+.site-footer .lab-icons svg { width: 16px; height: 16px; }
+.site-footer a:focus-visible,.site-header .brand-group a:focus-visible { outline: 2px solid #66532F; outline-offset: 3px; }
+@media (max-width: 960px) {
+  html[data-brand='aidedge'] footer.site-footer { padding: 31px 0 24px; text-align: center; }
+  .site-footer .lab-row { flex-direction: column; gap: 8px; }
+  html[data-brand='aidedge'] footer.site-footer .lab-mark { font-size: 21px; }
+  .site-footer .lab-mark .lab-name { margin-top: 6px; font-size: 9px; }
+  .site-footer .lab-links { gap: clamp(9px,4vw,24px); justify-content: center; flex-wrap: wrap; }
+  html[data-brand="aidedge"] footer.site-footer .lab-links a { font-size: clamp(9px,2.55vw,11px) !important; letter-spacing: .09em; }
+  .site-footer .lab-rule { margin: 9px 0; }
+  .site-footer .lab-legal { gap: 0; }
+  .site-footer .lab-legal a + a::before { margin-inline: 12px; }
+  .site-footer small { order: 1; font-size: 10px; letter-spacing: .025em; }
+}
+
+/* Hairlines instead of boxes: notices, version rows, page links and contents lists sit on the page, separated by one line. */
+html[data-brand='aidedge']:has(.site-header) :is(.callout,.updates .current,.updates li,.links a,.cards a,.cta,.paper-toc,.method-toc,.doc-banner,.method-banner) {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--ui-hairline);
+  border-radius: 0;
+  padding: 20px 0;
+}
+html[data-brand='aidedge']:has(.site-header) .method-banner { border-top-style: dashed; border-top-color: var(--ui-hairline-strong); }
+html[data-brand='aidedge']:has(.site-header) :is(.callout,.doc-banner,.method-banner) { margin-block: 24px; }
+html[data-brand='aidedge']:has(.site-header) :is(.links,.cards,.updates ol,.updates ul.prev) { gap: 0; }
+html[data-brand='aidedge']:has(.site-header) :is(.links,.cards) > li:last-child a { border-bottom: 1px solid var(--ui-hairline); }
+html[data-brand='aidedge']:has(.site-header) .updates .current { margin-bottom: 8px; }
+html[data-brand='aidedge']:has(.site-header) .updates .chip { border: 0; border-radius: 0; padding: 0; align-items: flex-start; }
+html[data-brand='aidedge']:has(.site-header) .new { border: 0; background: none; padding: 0; }
+html[data-brand='aidedge']:has(.site-header) :is(.links,.cards) a::after { content: none; }
+html[data-brand='aidedge']:has(.site-header) :is(.links,.cards) a:is(:hover,:focus-visible) { border-color: var(--ui-accent); }
+
+/* Compact close: one deliberate gap above the footer, and a shorter footer. */
+html[data-brand='aidedge']:has(.site-header) main { padding-bottom: 40px; }
+html[data-brand='aidedge']:has(.site-header) main > section:last-of-type { padding-bottom: 24px; }
+html[data-brand='aidedge']:has(.site-header) main ~ footer.site-footer { margin-top: 0; }
+@media (min-width: 961px) {
+  html[data-brand='aidedge'] footer.site-footer { padding: 32px 0 24px; }
+  .site-footer .lab-rule { margin: 20px 0 14px; }
+}
+/* The home page has no <main> element: its reading column closes the page. */
+html[data-brand='aidedge'] body > .wrap:has(+ footer.site-footer) { padding-bottom: 56px; }
+html[data-brand='aidedge']:has(.site-header) body > .wrap + footer.site-footer { margin-top: 0; }
+html[data-brand='aidedge']:has(.site-header) .page-cta { padding-top: 24px; }
+
+/* Timeline drawing on the summary page: dark ink, because the page is now light. */
+html[data-brand='aidedge'] figure.tl svg { background: none; border: 0; }
+html[data-brand='aidedge'] figure.tl svg g[fill='#F5F7FA'] { fill: #202329; }
+html[data-brand='aidedge'] figure.tl svg g[fill='#AAB8C2'] { fill: #50545A; }
+/* Section links on phones scroll sideways instead of overlapping. */
+html[data-brand='aidedge'] nav.main a { flex: none; }
