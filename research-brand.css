@@ -18,7 +18,6 @@ html[data-brand='aidedge']:has(.site-header) {
   background-color: var(--ui-bg);
   color: var(--ui-text-2);
 }
-html[data-brand='aidedge'] .site-header .brand-text,
 html[data-brand='aidedge'] #primaryNav > ul > li > a,
 html[data-brand='aidedge'] footer.site-footer .lab-mark {
   font-family: 'Cormorant Garamond', Georgia, serif;
@@ -27,11 +26,6 @@ html[data-brand='aidedge'] footer.site-footer .lab-mark {
   font-size: 15px;
   letter-spacing: .125em;
   color: #202329;
-}
-html[data-brand='aidedge'] .site-header .brand-text {
-  font-size: 20px;
-  letter-spacing: .07em;
-  white-space: nowrap;
 }
 html[data-brand='aidedge'] #primaryNav a[aria-current=page],
 html[data-brand='aidedge'] #primaryNav a:hover { color: #66532F; }
@@ -83,8 +77,6 @@ html[data-brand='aidedge'] .page-cta .btn-primary:is(:hover,:focus-visible) {
   html[data-brand='aidedge'] #primaryNav > ul > li > a { letter-spacing: .06em; }
 }
 @media (max-width: 640px) {
-  .site-header .brand-group { flex-direction: column; align-items: flex-start; gap: 3px; }
-  html[data-brand='aidedge'] .site-header .brand-text { font-size: clamp(14px,4.3vw,18px); min-height: 24px; }
   html[data-brand='aidedge'] .page-cta .btn-primary { min-height: 40px; }
 }
 
@@ -131,13 +123,28 @@ html[data-brand='aidedge'] :is(.page-cta .btn-primary,.site-header .nav-cta)::af
 }
 
 /* Research Lab identity and shared paper/instrument footer */
-.site-header .brand-group { flex-direction: column; align-items: flex-start; gap: 0; }
-html[data-brand='aidedge'] .site-header .brand-text { min-height: 24px; letter-spacing: .14em; }
-.site-header .lab-name, .site-footer .lab-name {
+.site-header .brand-group { gap: 18px; align-items: center; }
+.site-header .lab-company img {
+  display: block; width: 72px; height: auto; mix-blend-mode: multiply;
+}
+.site-header .lab-name {
+  display: flex; align-items: center; gap: 18px; min-height: 44px;
+  font: 400 12px/1.2 Inter, sans-serif; color: #343437; letter-spacing: 2px;
+  text-transform: uppercase; white-space: nowrap; text-decoration: none;
+}
+.site-header .lab-name::before {
+  content: ""; width: 1px; height: 34px; background: rgb(102 83 47 / 30%);
+}
+@media (max-width: 640px) {
+  .site-header .brand-group, .site-header .lab-name { gap: 12px; }
+  .site-header .lab-company img { width: 58px; }
+  .site-header .lab-name { font-size: 10px; letter-spacing: 1.5px; }
+  .site-header .lab-name::before { height: 26px; }
+}
+.site-footer .lab-name {
   display: block; font: 400 10px/1.5 Inter,sans-serif; color: #66532F;
   letter-spacing: .29em; text-decoration: none; text-transform: uppercase;
 }
-.site-header .lab-name { line-height: 24px; }
 .lab-version { font: 400 13px/1.7 'Geist Mono',monospace; color: #50545A; }
 html[data-brand='aidedge'] footer.site-footer {
   padding: 54px 0 36px;
