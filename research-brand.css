@@ -188,3 +188,30 @@ html[data-brand="aidedge"] footer.site-footer .lab-legal a { font-size: 11px; }
   .site-footer .lab-legal a + a::before { margin-inline: 12px; }
   .site-footer small { order: 1; font-size: 10px; letter-spacing: .025em; }
 }
+
+/* Hairlines instead of boxes: notices, version rows, page links and contents lists sit on the page, separated by one line. */
+html[data-brand='aidedge']:has(.site-header) :is(.callout,.updates .current,.updates li,.links a,.cards a,.cta,.paper-toc,.method-toc,.doc-banner,.method-banner) {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--ui-hairline);
+  border-radius: 0;
+  padding: 20px 0;
+}
+html[data-brand='aidedge']:has(.site-header) .method-banner { border-top-style: dashed; border-top-color: var(--ui-hairline-strong); }
+html[data-brand='aidedge']:has(.site-header) :is(.callout,.doc-banner,.method-banner) { margin-block: 24px; }
+html[data-brand='aidedge']:has(.site-header) :is(.links,.cards,.updates ol,.updates ul.prev) { gap: 0; }
+html[data-brand='aidedge']:has(.site-header) :is(.links,.cards) > li:last-child a { border-bottom: 1px solid var(--ui-hairline); }
+html[data-brand='aidedge']:has(.site-header) .updates .current { margin-bottom: 8px; }
+html[data-brand='aidedge']:has(.site-header) .updates .chip { border: 0; border-radius: 0; padding: 0; align-items: flex-start; }
+html[data-brand='aidedge']:has(.site-header) .new { border: 0; background: none; padding: 0; }
+html[data-brand='aidedge']:has(.site-header) :is(.links,.cards) a::after { content: none; }
+html[data-brand='aidedge']:has(.site-header) :is(.links,.cards) a:is(:hover,:focus-visible) { border-color: var(--ui-accent); }
+
+/* Compact close: one deliberate gap above the footer, and a shorter footer. */
+html[data-brand='aidedge']:has(.site-header) main { padding-bottom: 40px; }
+html[data-brand='aidedge']:has(.site-header) main > section:last-of-type { padding-bottom: 24px; }
+html[data-brand='aidedge']:has(.site-header) main ~ footer.site-footer { margin-top: 0; }
+@media (min-width: 961px) {
+  html[data-brand='aidedge'] footer.site-footer { padding: 32px 0 24px; }
+  .site-footer .lab-rule { margin: 20px 0 14px; }
+}
