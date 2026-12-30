@@ -23,8 +23,8 @@ html[data-brand='aidedge'] footer.site-footer .lab-mark {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 500;
   text-transform: uppercase;
-  font-size: 13px;
-  letter-spacing: 1.4px;
+  font-size: 12.5px;
+  letter-spacing: 1.2px;
   color: #202329;
 }
 html[data-brand='aidedge'] #primaryNav a[aria-current=page],
@@ -128,11 +128,11 @@ html[data-brand='aidedge'] :is(.page-cta .btn-primary,.site-header .nav-cta)::af
 }
 .site-header .lab-name {
   display: flex; align-items: center; gap: 18px; min-height: 44px;
-  font: 400 10px/1.2 Inter, sans-serif; color: #343437; letter-spacing: 1.2px;
+  font: 400 9.5px/1.2 Inter, sans-serif; color: rgb(52 52 55 / 75%); letter-spacing: 1.1px;
   text-transform: uppercase; white-space: nowrap; text-decoration: none;
 }
 .site-header .lab-name::before {
-  content: ""; width: 1px; height: 34px; background: rgb(102 83 47 / 30%);
+  content: ""; width: 1px; height: 34px; background: rgba(137,124,96,.62);
 }
 .site-header:has(.lab-name) .nav-shell { min-height: 76px; }
 @media (max-width: 640px) {
@@ -142,11 +142,12 @@ html[data-brand='aidedge'] :is(.page-cta .btn-primary,.site-header .nav-cta)::af
 }
 .site-footer .lab-name {
   display: block; font: 400 10px/1.3 Inter,sans-serif; color: #66532F;
-  letter-spacing: 2px; text-decoration: none; text-transform: uppercase;
+  letter-spacing: 1.6px; text-decoration: none; text-transform: uppercase;
 }
+.site-footer .lab-mark .lab-name { opacity: .88; }
 .lab-version { font: 400 13px/1.7 'Geist Mono',monospace; color: #50545A; }
 html[data-brand='aidedge'] footer.site-footer {
-  padding: 26px 0 48px;
+  padding: 36px 0 44px;
   background: radial-gradient(ellipse 55% 42% at 50% 115%, #C1A36A52, transparent),
               linear-gradient(#EFEBE4, #EBE7DF 65%, #E3DCCD);
   font: 400 10px/1.5 Inter,sans-serif;
@@ -165,7 +166,7 @@ html[data-brand="aidedge"] footer.site-footer .lab-links a {
 }
 .site-footer .lab-rule {
   height: 1px; margin: 16px 0 8px;
-  background: linear-gradient(90deg,transparent,#A58C59E6,transparent);
+  background: rgba(137,124,96,.62);
 }
 .site-footer .lab-row:last-child { justify-content: flex-start; column-gap: 24px; }
 .site-footer small { font-size: 10px; letter-spacing: .3px; }
@@ -208,7 +209,7 @@ html[data-brand='aidedge']:has(.site-header) main { padding-bottom: 40px; }
 html[data-brand='aidedge']:has(.site-header) main > section:last-of-type { padding-bottom: 24px; }
 html[data-brand='aidedge']:has(.site-header) main ~ footer.site-footer { margin-top: 0; }
 @media (min-width: 961px) {
-  html[data-brand='aidedge'] footer.site-footer { padding: 26px 0 48px; }
+  html[data-brand='aidedge'] footer.site-footer { padding: 36px 0 44px; }
   .site-footer .lab-rule { margin: 16px 0 8px; }
 }
 /* The home page has no <main> element: its reading column closes the page. */
@@ -238,3 +239,9 @@ html[data-brand='aidedge']:has(.site-header) .method-shell :is(p,.method-banner,
   }
   html[data-brand='aidedge']:has(.site-header) :is(p,li,figcaption,dd,.callout,.doc-banner) :is(code,kbd) { -webkit-hyphens: none; hyphens: none; }
 }
+
+/* Quiet nav, full on hover and on the current page; header and footer lines are the button gold. */
+html[data-brand='aidedge'] #primaryNav > ul > li > a { opacity: .8; }
+html[data-brand='aidedge'] #primaryNav > ul > li > a:is(:hover,:focus-visible,:active,[aria-current=page]) { opacity: 1; }
+html[data-brand='aidedge'] footer.site-footer { border-top-color: rgba(137,124,96,.62); }
+html[data-brand='aidedge'] .site-header .nav-toggle { border-color: rgba(137,124,96,.62); }
